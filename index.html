@@ -151,6 +151,10 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 #beneficios .c.l{color:var(--ink)}
 .c .ami b,.c .pts b{font-family:Figtree,system-ui,sans-serif;font-stretch:100%;font-weight:600;font-size:15.5px;letter-spacing:0;margin:0;line-height:1.35}
 .c.pk .blogo{box-shadow:0 0 0 3px #fff}
+/* Píldora de beneficio acumulado */
+.ben .sum{justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 6px;background:var(--yellow);color:#14163d;border-radius:22px;padding:10px 18px;font-family:Archivo,Figtree,sans-serif;font-stretch:125%;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 4px 14px rgba(10,20,90,.18)}
+.ben .sum b{font-size:22px;letter-spacing:-.01em}
+.ben .sum i{font-style:normal;font-size:22px;color:var(--blue)}
 /* Selector de idioma */
 .top{align-items:center;justify-content:space-between;gap:12px}
 .lang{display:flex;gap:2px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;flex:none}
@@ -298,8 +302,8 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 {
 const brands=["H&M","Indian Emporium","Crocs","Renner","Magma","Daniel Cassin","Manos del Uruguay","Carter's","Longchamp","Fifth Ave","Tommy Hilfiger","Adidas","Nike","Calvin Klein","Zadig & Voltaire","Columbia","Birkenstock","Victoria's Secret","Bodega Garzón","Decathlon","Levi's","Puma","New Balance","Under Armour","Skechers","Jack & Jones"];
 const bens=[
- {cls:"c pk",who:"Punta Shopping",name:"Club Ami",text:"Socios del Club Ami: de 10% a 20% de descuento en más de 40 tiendas de Punta Shopping.",ami:true,logo:"ami-logo.png",logoAlt:"Ami, club de beneficios de Punta Shopping"},
- {cls:"c l",who:"Beneficio extra",name:"Werner Christ",text:"8% de descuento extra en prendas Werner Christ, Werner Christ Dog y accesorios Morante Concept by Alpaca 111, los días 6 y 20 de enero y 3 y 17 de febrero.",note:"Acumulable con el 14,4% de devolución Tax Free."},
+ {cls:"c pk",who:"Punta Shopping",name:"Club Ami",text:"Socios del Club Ami: de 10% a 20% de descuento en más de 40 tiendas de Punta Shopping.",ami:true,sum:["hasta 20%","Club Ami"],logo:"ami-logo.png",logoAlt:"Ami, club de beneficios de Punta Shopping"},
+ {cls:"c l",who:"Beneficio extra",name:"Werner Christ",sum:["8%","Werner Christ"],text:"8% de descuento extra en prendas Werner Christ, Werner Christ Dog y accesorios Morante Concept by Alpaca 111, los días 6 y 20 de enero y 3 y 17 de febrero.",note:"Acumulable con el 14,4% de devolución Tax Free."},
  {cls:"soon",who:"",name:"Más marcas muy pronto",text:"Próximamente se incorporarán nuevos comercios aliados con beneficios para esta temporada."}
 ];
 const ami=[
@@ -319,7 +323,7 @@ const ami=[
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('brands').innerHTML=brands.map(b=>`<span>${esc(b)}</span>`).join('')+'<span class="more">+ 200 marcas adheridas</span>';
-document.getElementById('bens').innerHTML=bens.map(b=>`<div class="ben ${b.cls}">${b.logo?`<img class="blogo" src="${esc(b.logo)}" width="310" height="192" alt="${esc(b.logoAlt||'')}">`:''}${b.who?`<span class="who">${esc(b.who)}</span>`:''}<h3>${esc(b.name)}</h3><p>${esc(b.text)}</p>${b.note?`<p class="ami-note"><strong>${esc(b.note)}</strong></p>`:''}${b.ami?`<details><summary>Ver tiendas y descuentos</summary><ul class="ami">${ami.map(([n,d,dd,x])=>`<li><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="x">${esc(dd)}${x?`<i> · </i>${esc(x)}`:''}</span></li>`).join('')}</ul><p class="ami-note"><strong>Estos descuentos son acumulables con el 14,4% de devolución Tax Free.</strong> Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.</p></details>`:''}</div>`).join('');
+document.getElementById('bens').innerHTML=bens.map(b=>`<div class="ben ${b.cls}">${b.logo?`<img class="blogo" src="${esc(b.logo)}" width="310" height="192" alt="${esc(b.logoAlt||'')}">`:''}${b.who?`<span class="who">${esc(b.who)}</span>`:''}<h3>${esc(b.name)}</h3>${b.sum?`<p class="sum"><span><b>14,4%</b> reintegro Tax Free</span><i aria-hidden="true">+</i><span><b>${esc(b.sum[0])}</b> ${esc(b.sum[1])}</span></p>`:''}<p>${esc(b.text)}</p>${b.note?`<p class="ami-note"><strong>${esc(b.note)}</strong></p>`:''}${b.ami?`<details><summary>Ver tiendas y descuentos</summary><ul class="ami">${ami.map(([n,d,dd,x])=>`<li><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="x">${esc(dd)}${x?`<i> · </i>${esc(x)}`:''}</span></li>`).join('')}</ul><p class="ami-note"><strong>Estos descuentos son acumulables con el 14,4% de devolución Tax Free.</strong> Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.</p></details>`:''}</div>`).join('');
 }
 {
 const PT={
@@ -343,7 +347,7 @@ const PT={
 "Ver tiendas y descuentos":"Ver lojas e descontos",
 "Estos descuentos son acumulables con el 14,4% de devolución Tax Free.":"Estes descontos são cumulativos com os 14,4% de reembolso Tax Free.",
 "Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.":"Benefício exclusivo para sócios do Club Ami. É necessário um código enviado por e-mail e vale somente nas lojas do Punta Shopping. A combinação com outras promoções ou descontos bancários varia conforme a loja.",
-"Beneficio extra":"Benefício extra",
+"Beneficio extra":"Benefício extra","reintegro Tax Free":"reembolso Tax Free","hasta 20%":"até 20%",
 "8% de descuento extra en prendas Werner Christ, Werner Christ Dog y accesorios Morante Concept by Alpaca 111, los días 6 y 20 de enero y 3 y 17 de febrero.":"8% de desconto extra em roupas Werner Christ, Werner Christ Dog e acessórios Morante Concept by Alpaca 111, nos dias 6 e 20 de janeiro e 3 e 17 de fevereiro.",
 "Acumulable con el 14,4% de devolución Tax Free.":"Cumulativo com os 14,4% de reembolso Tax Free.",
 "Más marcas muy pronto":"Mais marcas em breve",
