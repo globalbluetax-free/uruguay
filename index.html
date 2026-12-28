@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global Blue Tax Free Uruguay · Verano 2026-2027</title>
-<meta name="description" content="Recupere el 14,4% de sus compras en comercios adheridos de Uruguay con Tax Free de Global Blue. Beneficios extra, comercios adheridos y cómo validar su formulario.">
+<meta name="description" content="Recupera el 14,4% de tus compras en comercios adheridos de Uruguay con Tax Free de Global Blue. Beneficios extra, comercios adheridos y cómo validar tu formulario.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Un verano para sorprenderse · Reintegro del 14,4% con Tax Free">
-<meta property="og:description" content="Comercios adheridos, beneficios extra y cómo validar su formulario Tax Free en Uruguay.">
+<meta property="og:description" content="Comercios adheridos, beneficios extra y cómo validar tu formulario Tax Free en Uruguay.">
 <meta property="og:image" content="https://globalbluetax-free.github.io/uruguay/portada-playa.jpg">
 <meta property="og:url" content="https://globalbluetax-free.github.io/uruguay/">
 <meta property="og:locale" content="es_UY">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --blue:#0a26d9;
 --pink:#ee7fb5;
 --lime:#e4ec8a;
@@ -29,7 +29,6 @@
 --lilac:light-dark(#d9d3fb,#2f2c72);
 --grey:light-dark(#eceaf6,#1f2559);
 --accent:light-dark(#1428d2,#9aa8ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -152,17 +151,49 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 #beneficios .c.l{color:var(--ink)}
 .c .ami b,.c .pts b{font-family:Figtree,system-ui,sans-serif;font-stretch:100%;font-weight:600;font-size:15.5px;letter-spacing:0;margin:0;line-height:1.35}
 .c.pk .blogo{box-shadow:0 0 0 3px #fff}
+/* Selector de idioma */
+.top{align-items:center;justify-content:space-between;gap:12px}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;flex:none}
+.lang button{font:800 13px/1 Archivo,Figtree,sans-serif;font-stretch:125%;letter-spacing:.04em;color:#fff;background:transparent;border:0;border-radius:999px;min-width:44px;min-height:38px;padding:0 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.lang button:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.ami .x i{font-style:normal}
+/* Tablet y compu */
+@media(min-width:640px){
+ .w{max-width:760px;padding:0 28px}
+ .bens{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bens .pk{grid-column:1/-1}
+}
+@media(min-width:1000px){
+ .w{max-width:1160px;padding:0 40px}
+ section{padding:80px 0}
+ .intro{font-size:18px}
+ .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+ .split .intro{margin-bottom:0}
+ .hero{max-width:1160px}
+ .hero .w{max-width:640px;padding:0 24px 56px 40px}
+ .circ{width:440px;margin:48px 40px 56px}
+ h1{font-size:80px}
+ h2{font-size:52px}
+ .bens{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+ .bens .pk{grid-column:1;grid-row:1/span 2}
+ .ami{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+ .ami li:nth-child(2){border-top:0}
+ .steps,.warn{max-width:920px}
+ #paso-a-paso .intro{max-width:none}
+ .brands span{font-size:16px;padding:10px 16px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="hero">
   <div class="w">
-    <div class="top"><img class="gblogo" src="gb-logo-white.png" width="462" height="97" alt="Global Blue by Shift4"></div>
+    <div class="top"><img class="gblogo" src="gb-logo-white.png" width="462" height="97" alt="Global Blue by Shift4"><div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true" lang="es">ES</button><button type="button" data-l="pt" aria-pressed="false" lang="pt-BR">PT</button></div></div>
     <span class="chip">VERANO 2026-2027</span>
     <h1>Un verano para <span class="hl">sorprenderse</span></h1>
     <p class="tag">Reintegro del 14,4% con Tax Free</p>
-    <p class="lead">Elija comercios adheridos y acceda al 14,4% de reintegro con Tax Free. Solicite el formulario al pagar y valídelo antes de salir del país.</p>
+    <p class="lead">Elige comercios adheridos y accede al 14,4% de reintegro con Tax Free. Pide el formulario al pagar y valídalo antes de salir del país.</p>
     <div class="pills">
       <a class="f" href="#beneficios">Ver beneficios →</a>
       <a href="#paso-a-paso">Cómo funciona →</a>
@@ -177,39 +208,42 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 </div></nav>
 
 <main>
-  <section id="tax-free"><div class="w">
+  <section id="tax-free"><div class="w split">
+    <div class="txt">
     <p class="kick">Tax Free</p>
-    <h2>Sus compras en Uruguay, con devolución</h2>
-    <p class="intro">Si usted es turista y reside fuera de Uruguay, puede recuperar parte de lo que gasta. Realice su compra en un comercio adherido, solicite el formulario Tax Free y valídelo antes de salir del país. El reintegro se acredita en su tarjeta extranjera.</p>
-    <div class="big"><b>14,4%</b><p>de devolución sobre el total de su compra en comercios adheridos.</p></div>
+    <h2>Tus compras en Uruguay, con devolución</h2>
+    <p class="intro">Si eres turista y vives fuera de Uruguay, puedes recuperar parte de lo que gastas. Compra en un comercio adherido, pide el formulario Tax Free y valídalo antes de salir del país. El reintegro se acredita en tu tarjeta extranjera.</p>
+    </div><div class="vis">
+    <div class="big"><b>14,4%</b><p>de devolución sobre el total de tu compra en comercios adheridos.</p></div>
     <div class="facts">
       <div class="c l"><small>Mínimo por factura</small><b>$600</b><p>En pesos uruguayos</p></div>
       <div class="c"><small>Plazo para validar</small><b>90 días</b><p>Desde que se emite el formulario</p></div>
-      <div class="c wide"><small>¿Quién puede solicitarlo?</small><p>Turistas con residencia fuera de Uruguay.</p></div>
+      <div class="c wide"><small>¿Quién puede pedirlo?</small><p>Turistas con residencia fuera de Uruguay.</p></div>
+    </div>
     </div>
   </div></section>
 
   <section id="comercios" class="alt"><div class="w">
     <p class="kick">Comercios adheridos</p>
     <h2>Más de 200 marcas con Tax Free en Uruguay</h2>
-    <p class="intro">Compre en estas tiendas y shoppings y solicite el formulario Tax Free al pagar.</p>
+    <p class="intro">Compra en estas tiendas y shoppings y pide el formulario Tax Free al pagar.</p>
     <div class="brands" id="brands"></div>
   </div></section>
 
   <section id="beneficios"><div class="w">
     <p class="kick">Más beneficios</p>
     <h2>Más beneficios este verano</h2>
-    <p class="intro">Marcas que suman un beneficio extra a su reintegro Tax Free.</p>
+    <p class="intro">Marcas que suman un beneficio extra a tu reintegro Tax Free.</p>
     <div class="bens" id="bens"></div>
   </div></section>
 
   <section id="paso-a-paso" class="alt"><div class="w">
     <p class="kick">Información</p>
     <h2>Tax Free en 3 pasos</h2>
-    <p class="intro">Todo lo que necesita saber para recuperar el 14,4% de sus compras en Uruguay.</p>
+    <p class="intro">Todo lo que necesitas saber para recuperar el 14,4% de tus compras en Uruguay.</p>
     <div class="steps">
-      <div class="step"><span class="n">01</span><div><h3>Compre en un comercio adherido</h3><p>Solicite el formulario Tax Free antes de pagar y presente su documento extranjero. Puede abonar con el medio de pago que prefiera.</p></div></div>
-      <div class="step"><span class="n">02</span><div><h3>Valide antes de salir del país</h3><p>En los kioscos de autoservicio del aeropuerto, puerto o frontera. Al ingresar su documento, sus formularios Tax Free aparecen automáticamente y puede validarlos allí mismo. Tenga a mano una tarjeta emitida fuera de Uruguay para recibir el reintegro.</p>
+      <div class="step"><span class="n">01</span><div><h3>Compra en un comercio adherido</h3><p>Pide el formulario Tax Free antes de pagar y presenta tu documento extranjero. Puedes usar el medio de pago que prefieras.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>Valida antes de salir del país</h3><p>En los kioscos de autoservicio del aeropuerto, puerto o frontera. Al ingresar tu documento, tus formularios Tax Free aparecen automáticamente y puedes validarlos ahí mismo. Ten a mano una tarjeta emitida fuera de Uruguay para recibir el reintegro.</p>
         <div class="facts">
           <div class="c wide l"><small>Dónde validar</small>
             <div class="vmap"><svg class="umap" viewBox="0 0 516 547" role="img" aria-label="Mapa de Uruguay con los 7 puntos de validación Tax Free"><path class="land" d="M109 48 L144 41 L178 39 L206 61 L245 83 L285 111 L313 136 L342 156 L368 171 L403 211 L435 233 L466 279 L477 316 L454 351 L460 390 L454 411 L433 461 L401 487 L368 499 L334 517 L306 508 L266 501 L228 512 L178 489 L136 466 L89 468 L60 441 L41 409 L45 371 L50 333 L64 296 L70 253 L68 211 L80 160 L89 116 L109 48Z"/><g class="dots"><g><circle cx="235" cy="508" r="22"/><text x="235" y="518">1</text></g><g><circle cx="328" cy="512" r="22"/><text x="328" y="522">2</text></g><g><circle cx="89" cy="468" r="22"/><text x="89" y="478">3</text></g><g><circle cx="460" cy="390" r="22"/><text x="460" y="400">4</text></g><g><circle cx="50" cy="333" r="22"/><text x="50" y="343">5</text></g><g><circle cx="70" cy="253" r="22"/><text x="70" y="263">6</text></g><g><circle cx="80" cy="160" r="22"/><text x="80" y="170">7</text></g></g></svg>
@@ -226,23 +260,26 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
           <div class="c y wide"><small>Plazo</small><p><strong>90 días</strong> desde que se emite el formulario.</p></div>
         </div>
       </div></div>
-      <div class="step"><span class="n">03</span><div><h3>Reciba su reintegro</h3><p>Se acredita en su tarjeta extranjera en aproximadamente 5 días hábiles. Si no recibe el correo de Global Blue, revise las carpetas de spam o promociones.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Recibe tu reintegro</h3><p>Se acredita en tu tarjeta extranjera en aproximadamente 5 días hábiles. Si no recibes el correo de Global Blue, revisa las carpetas de spam o promociones.</p></div></div>
     </div>
     <div class="warn">Importante: sin validación no hay reintegro.</div>
   </div></section>
-  <section id="app" class="app"><div class="w">
+  <section id="app" class="app"><div class="w split">
+    <div class="txt">
     <p class="kick">App oficial</p>
-    <h2>Descargue la app de Global Blue</h2>
-    <p class="intro">Toda la información de sus compras Tax Free, en su celular.</p>
+    <h2>Descarga la app de Global Blue</h2>
+    <p class="intro">Toda la información de tus compras Tax Free, en tu celular.</p>
+    </div><div class="vis">
     <ul class="feats">
-      <li>Siga el estado de su reintegro en tiempo real.</li>
-      <li>Encuentre tiendas y promociones de las marcas.</li>
-      <li>Ubique los puntos de reintegro más cercanos, en la ciudad, el aeropuerto o el puerto.</li>
-      <li>Regístrese escaneando su pasaporte y utilice su membresía digital al pagar.</li>
+      <li>Sigue el estado de tu reintegro en tiempo real.</li>
+      <li>Encuentra tiendas y promociones de las marcas.</li>
+      <li>Ubica los puntos de reintegro más cercanos, en la ciudad, el aeropuerto o el puerto.</li>
+      <li>Regístrate escaneando tu pasaporte y usa tu membresía digital al pagar.</li>
     </ul>
     <div class="stores">
-      <a href="https://apps.apple.com/ar/app/global-blue-shop-tax-free/id693120896" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small>Descárguela en</small>App Store</span></a>
+      <a href="https://apps.apple.com/ar/app/global-blue-shop-tax-free/id693120896" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg><span><small>Descárgala en</small>App Store</span></a>
       <a href="https://play.google.com/store/apps/details?id=com.buuuk.globalblue&hl=en_SG&gl=US" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .4.4.6.7.4L15 12 4.7 2.4c-.3-.2-.7 0-.7.4Zm12.4 7.8L6.8 1.9l10.9 6.2-1.3 2.5Zm0 2.8 1.3 2.5-10.9 6.2 9.6-8.7Zm1.6-4.4 2.7 1.6c.6.4.6 1.4 0 1.8l-2.7 1.6L16.6 12 18 9Z"/></svg><span><small>Disponible en</small>Google Play</span></a>
+    </div>
     </div>
   </div></section>
 </main>
@@ -279,7 +316,88 @@ const ami=[
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('brands').innerHTML=brands.map(b=>`<span>${esc(b)}</span>`).join('')+'<span class="more">+ 200 marcas adheridas</span>';
-document.getElementById('bens').innerHTML=bens.map(b=>`<div class="ben ${b.cls}">${b.logo?`<img class="blogo" src="${esc(b.logo)}" width="310" height="192" alt="${esc(b.logoAlt||'')}">`:''}${b.who?`<span class="who">${esc(b.who)}</span>`:''}<h3>${esc(b.name)}</h3><p>${esc(b.text)}</p>${b.note?`<p class="ami-note"><strong>${esc(b.note)}</strong></p>`:''}${b.ami?`<details><summary>Ver tiendas y descuentos</summary><ul class="ami">${ami.map(([n,d,dd,x])=>`<li><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="x">${esc(dd)}${x?` · ${esc(x)}`:''}</span></li>`).join('')}</ul><p class="ami-note"><strong>Estos descuentos son acumulables con el 14,4% de devolución Tax Free.</strong> Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.</p></details>`:''}</div>`).join('');
+document.getElementById('bens').innerHTML=bens.map(b=>`<div class="ben ${b.cls}">${b.logo?`<img class="blogo" src="${esc(b.logo)}" width="310" height="192" alt="${esc(b.logoAlt||'')}">`:''}${b.who?`<span class="who">${esc(b.who)}</span>`:''}<h3>${esc(b.name)}</h3><p>${esc(b.text)}</p>${b.note?`<p class="ami-note"><strong>${esc(b.note)}</strong></p>`:''}${b.ami?`<details><summary>Ver tiendas y descuentos</summary><ul class="ami">${ami.map(([n,d,dd,x])=>`<li><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="x">${esc(dd)}${x?`<i> · </i>${esc(x)}`:''}</span></li>`).join('')}</ul><p class="ami-note"><strong>Estos descuentos son acumulables con el 14,4% de devolución Tax Free.</strong> Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.</p></details>`:''}</div>`).join('');
+}
+{
+const PT={
+"VERANO 2026-2027":"VERÃO 2026-2027","Un verano para":"Um verão para","sorprenderse":"se surpreender",
+"Reintegro del 14,4% con Tax Free":"Reembolso de 14,4% com Tax Free",
+"Elige comercios adheridos y accede al 14,4% de reintegro con Tax Free. Pide el formulario al pagar y valídalo antes de salir del país.":"Escolha lojas participantes e receba 14,4% de reembolso com Tax Free. Peça o formulário ao pagar e valide-o antes de sair do país.",
+"Ver beneficios →":"Ver benefícios →","Cómo funciona →":"Como funciona →","de devolución":"de reembolso",
+"Información":"Informações","Comercios":"Lojas","Beneficios extra":"Benefícios extras","Paso a paso":"Passo a passo",
+"Tus compras en Uruguay, con devolución":"Suas compras no Uruguai, com reembolso",
+"Si eres turista y vives fuera de Uruguay, puedes recuperar parte de lo que gastas. Compra en un comercio adherido, pide el formulario Tax Free y valídalo antes de salir del país. El reintegro se acredita en tu tarjeta extranjera.":"Se você é turista e mora fora do Uruguai, pode recuperar parte do que gasta. Compre em uma loja participante, peça o formulário Tax Free e valide-o antes de sair do país. O reembolso é creditado no seu cartão estrangeiro.",
+"de devolución sobre el total de tu compra en comercios adheridos.":"de reembolso sobre o total da sua compra em lojas participantes.",
+"Mínimo por factura":"Mínimo por nota fiscal","En pesos uruguayos":"Em pesos uruguaios","Plazo para validar":"Prazo para validar",
+"90 días":"90 dias","Desde que se emite el formulario":"A partir da emissão do formulário","¿Quién puede pedirlo?":"Quem pode pedir?",
+"Turistas con residencia fuera de Uruguay.":"Turistas com residência fora do Uruguai.",
+"Comercios adheridos":"Lojas participantes","Más de 200 marcas con Tax Free en Uruguay":"Mais de 200 marcas com Tax Free no Uruguai",
+"Compra en estas tiendas y shoppings y pide el formulario Tax Free al pagar.":"Compre nestas lojas e shoppings e peça o formulário Tax Free ao pagar.",
+"+ 200 marcas adheridas":"+ 200 marcas participantes",
+"Más beneficios":"Mais benefícios","Más beneficios este verano":"Mais benefícios neste verão",
+"Marcas que suman un beneficio extra a tu reintegro Tax Free.":"Marcas que somam um benefício extra ao seu reembolso Tax Free.",
+"Socios del Club Ami: de 10% a 20% de descuento en más de 40 tiendas de Punta Shopping.":"Sócios do Club Ami: de 10% a 20% de desconto em mais de 40 lojas do Punta Shopping.",
+"Ver tiendas y descuentos":"Ver lojas e descontos",
+"Estos descuentos son acumulables con el 14,4% de devolución Tax Free.":"Estes descontos são cumulativos com os 14,4% de reembolso Tax Free.",
+"Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.":"Benefício exclusivo para sócios do Club Ami. É necessário um código enviado por e-mail e vale somente nas lojas do Punta Shopping. A combinação com outras promoções ou descontos bancários varia conforme a loja.",
+"Beneficio extra":"Benefício extra",
+"8% de descuento extra en prendas Werner Christ, Werner Christ Dog y accesorios Morante Concept by Alpaca 111, los días 6 y 20 de enero y 3 y 17 de febrero.":"8% de desconto extra em roupas Werner Christ, Werner Christ Dog e acessórios Morante Concept by Alpaca 111, nos dias 6 e 20 de janeiro e 3 e 17 de fevereiro.",
+"Acumulable con el 14,4% de devolución Tax Free.":"Cumulativo com os 14,4% de reembolso Tax Free.",
+"Más marcas muy pronto":"Mais marcas em breve",
+"Próximamente se incorporarán nuevos comercios aliados con beneficios para esta temporada.":"Em breve, novas lojas parceiras com benefícios para esta temporada.",
+"Jueves":"Quinta-feira","Todos los días":"Todos os dias","Lunes a miércoles":"Segunda a quarta","Lunes":"Segunda-feira","Miércoles":"Quarta-feira","Martes":"Terça-feira","Lunes y miércoles":"Segunda e quarta",
+"En relojes. No incluye piezas de oro.":"Em relógios. Não inclui peças de ouro.",
+"20% en compras mayores a $10.000.":"20% em compras acima de $10.000.",
+"No aplica en productos en promoción.":"Não vale para produtos em promoção.",
+"En la nueva colección.":"Na nova coleção.",
+"En prendas de nueva temporada sin promociones vigentes.":"Em peças da nova temporada sem promoções vigentes.",
+"Abonando con efectivo, débito o crédito en 1 cuota.":"Pagando em dinheiro, débito ou crédito em 1 parcela.",
+"15% en alianzas, relojes y tics para bebés.":"15% em alianças, relógios e tics para bebês.",
+"En la nueva colección, en compras mayores a $3.000.":"Na nova coleção, em compras acima de $3.000.",
+"Tax Free en 3 pasos":"Tax Free em 3 passos",
+"Todo lo que necesitas saber para recuperar el 14,4% de tus compras en Uruguay.":"Tudo o que você precisa saber para recuperar 14,4% das suas compras no Uruguai.",
+"Compra en un comercio adherido":"Compre em uma loja participante",
+"Pide el formulario Tax Free antes de pagar y presenta tu documento extranjero. Puedes usar el medio de pago que prefieras.":"Peça o formulário Tax Free antes de pagar e apresente seu documento estrangeiro. Você pode usar a forma de pagamento que preferir.",
+"Valida antes de salir del país":"Valide antes de sair do país",
+"En los kioscos de autoservicio del aeropuerto, puerto o frontera. Al ingresar tu documento, tus formularios Tax Free aparecen automáticamente y puedes validarlos ahí mismo. Ten a mano una tarjeta emitida fuera de Uruguay para recibir el reintegro.":"Nos quiosques de autoatendimento do aeroporto, porto ou fronteira. Ao inserir seu documento, seus formulários Tax Free aparecem automaticamente e você pode validá-los ali mesmo. Tenha em mãos um cartão emitido fora do Uruguai para receber o reembolso.",
+"Dónde validar":"Onde validar","Montevideo":"Montevidéu",
+"Aeropuerto Internacional de Carrasco y Puerto de Montevideo":"Aeroporto Internacional de Carrasco e Porto de Montevidéu",
+"Aeropuerto de Laguna del Sauce y Punta del Este Yacht":"Aeroporto de Laguna del Sauce e Punta del Este Yacht",
+"Puerto de Colonia":"Porto de Colonia","Frontera terrestre":"Fronteira terrestre",
+"La disponibilidad de kioscos y el procedimiento pueden variar según el punto de salida.":"A disponibilidade de quiosques e o procedimento podem variar conforme o ponto de saída.",
+"Plazo":"Prazo","desde que se emite el formulario.":"a partir da emissão do formulário.",
+"Recibe tu reintegro":"Receba seu reembolso",
+"Se acredita en tu tarjeta extranjera en aproximadamente 5 días hábiles. Si no recibes el correo de Global Blue, revisa las carpetas de spam o promociones.":"É creditado no seu cartão estrangeiro em aproximadamente 5 dias úteis. Se não receber o e-mail da Global Blue, verifique as pastas de spam ou promoções.",
+"Importante: sin validación no hay reintegro.":"Importante: sem validação, não há reembolso.",
+"Descarga la app de Global Blue":"Baixe o app da Global Blue",
+"Toda la información de tus compras Tax Free, en tu celular.":"Todas as informações das suas compras Tax Free, no seu celular.",
+"Sigue el estado de tu reintegro en tiempo real.":"Acompanhe o status do seu reembolso em tempo real.",
+"Encuentra tiendas y promociones de las marcas.":"Encontre lojas e promoções das marcas.",
+"Ubica los puntos de reintegro más cercanos, en la ciudad, el aeropuerto o el puerto.":"Localize os pontos de reembolso mais próximos, na cidade, no aeroporto ou no porto.",
+"Regístrate escaneando tu pasaporte y usa tu membresía digital al pagar.":"Cadastre-se escaneando seu passaporte e use seu cartão de membro digital ao pagar.",
+"Descárgala en":"Baixe na","Disponible en":"Disponível no",
+"Verano 2026-2027 · Aplican términos y condiciones del régimen Tax Free.":"Verão 2026-2027 · Aplicam-se os termos e condições do regime Tax Free.",
+"Más información en la":"Mais informações no","guía oficial de Global Blue para Uruguay":"guia oficial da Global Blue para o Uruguai (em espanhol)",
+"Familia jugando al vóley en una playa de Punta del Este":"Família jogando vôlei em uma praia de Punta del Este",
+"Secciones":"Seções","Mapa de Uruguay con los 7 puntos de validación Tax Free":"Mapa do Uruguai com os 7 pontos de validação Tax Free",
+"Global Blue Tax Free Uruguay · Verano 2026-2027":"Global Blue Tax Free Uruguai · Verão 2026-2027"
+};
+const nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style')?NodeFilter.FILTER_REJECT:(n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
+while(w.nextNode())nodes.push([w.currentNode,w.currentNode.nodeValue]);
+const ats=[];document.querySelectorAll('[alt],[aria-label]').forEach(el=>['alt','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&PT[v])ats.push([el,a,v])}));
+const title0=document.title,btns=document.querySelectorAll('.lang button');
+function setLang(l){
+ const pt=l==='pt';
+ for(const[n,es]of nodes){const k=es.trim();n.nodeValue=pt&&PT[k]?es.replace(k,PT[k]):es}
+ for(const[el,a,v]of ats)el.setAttribute(a,pt?PT[v]:v);
+ document.title=pt&&PT[title0]?PT[title0]:title0;
+ document.documentElement.lang=pt?'pt-BR':'es';
+ btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ try{const u=new URL(location.href);if(pt)u.searchParams.set('lang','pt');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let l0='es';try{const q=new URLSearchParams(location.search).get('lang');if(q==='pt')l0='pt'}catch(e){}
+if(l0==='pt')setLang('pt');
 }
 </script>
 </body>
