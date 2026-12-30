@@ -171,6 +171,19 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 .bimg{display:block;width:calc(100% + 40px);max-width:none;height:auto;margin:-20px -20px 12px;border-radius:22px 22px 0 0}
 .c.hm .sum{background:#f1f0fa;box-shadow:none}
 .c.hm .sum .m b{color:#e50010}
+/* Comercios en azul con logos */
+#comercios{background:#0012be;color:#fff}
+#comercios .kick{color:var(--lime)}
+#comercios .intro{color:#dfe3ff}
+.chead .stk{margin:0 0 6px;background:#fff;color:#14163d;border:0}
+.marcas{list-style:none;margin:26px 0 0;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:center;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.marcas li{flex:0 0 25%;height:78px;display:flex;align-items:center;justify-content:center;padding:8px 10px}
+.marcas li.w2{flex-basis:50%}
+.marcas img{display:block;max-width:100%;max-height:46px;width:auto;height:auto}
+.marcas li.w2 img{max-height:26px}
+.mas{margin:16px 0 0;text-align:center;font-family:Archivo,Figtree,sans-serif;font-stretch:125%;font-weight:800;font-size:18px}
+@media(min-width:640px){.marcas li{flex-basis:20%}.marcas li.w2{flex-basis:30%}}
+@media(min-width:1000px){.marcas li{flex-basis:150px;height:90px;padding:10px 16px}.marcas li.w2{flex-basis:240px}.marcas img{max-height:52px}.marcas li.w2 img{max-height:28px}.chead{align-items:end}}
 /* Selector de idioma */
 .top{align-items:center;justify-content:space-between;gap:12px}
 .lang{display:flex;gap:2px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;flex:none}
@@ -242,15 +255,18 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
     </div>
   </div></section>
 
-  <section id="comercios" class="alt"><div class="w split">
+  <section id="comercios"><div class="w">
+    <div class="split chead">
     <div class="txt">
     <p class="kick">Comercios adheridos</p>
     <h2>Más de 200 marcas con Tax Free en Uruguay</h2>
     <p class="intro">Comprá en estas tiendas y shoppings y pedí el formulario Tax Free al pagar.</p>
-    <div class="stk"><img src="sticker-taxfree.png" width="404" height="395" alt="Cartel Shop Tax Free de Global Blue"><p><b>Buscá este cartel</b> en las tiendas adheridas: ahí podés pedir tu formulario Tax Free.</p></div>
     </div><div class="vis">
-    <figure class="logos"><img src="marcas-logos.jpg" width="1000" height="1250" loading="lazy" alt="Logos de marcas adheridas: H&amp;M, Indian Emporium, Crocs, Renner, Magma, Daniel Cassin, Manos del Uruguay, Carter's, Longchamp, Fifth Ave, Tommy Hilfiger, Adidas, Nike, Calvin Klein, Zadig &amp; Voltaire, Columbia, Birkenstock, Victoria's Secret, Bodega Garzón, Decathlon, Levi's, Puma, New Balance, Under Armour, Skechers y Jack &amp; Jones"><figcaption>+ 200 marcas adheridas</figcaption></figure>
+    <div class="stk"><img src="sticker-taxfree.png" width="404" height="395" alt="Cartel Shop Tax Free de Global Blue"><p><b>Buscá este cartel</b> en las tiendas adheridas: ahí podés pedir tu formulario Tax Free.</p></div>
     </div>
+    </div>
+    <ul class="marcas"><li><img src="logos/hm.png" width="132" height="92" alt="H&amp;M" loading="lazy"></li><li><img src="logos/indian-emporium.png" width="133" height="147" alt="Indian Emporium" loading="lazy"></li><li class="w2"><img src="logos/crocs.png" width="197" height="39" alt="Crocs" loading="lazy"></li><li><img src="logos/renner.png" width="159" height="89" alt="Renner" loading="lazy"></li><li><img src="logos/magma.png" width="209" height="66" alt="Magma" loading="lazy"></li><li><img src="logos/daniel-cassin.png" width="168" height="66" alt="Daniel Cassin" loading="lazy"></li><li><img src="logos/manos-del-uruguay.png" width="193" height="104" alt="Manos del Uruguay" loading="lazy"></li><li class="w2"><img src="logos/carters.png" width="190" height="41" alt="Carter's" loading="lazy"></li><li><img src="logos/longchamp.png" width="196" height="88" alt="Longchamp" loading="lazy"></li><li class="w2"><img src="logos/fifth-ave.png" width="190" height="30" alt="Fifth Ave" loading="lazy"></li><li><img src="logos/tommy-hilfiger.png" width="162" height="81" alt="Tommy Hilfiger" loading="lazy"></li><li><img src="logos/adidas.png" width="138" height="97" alt="Adidas" loading="lazy"></li><li><img src="logos/nike.png" width="156" height="57" alt="Nike" loading="lazy"></li><li class="w2"><img src="logos/calvin-klein.png" width="197" height="30" alt="Calvin Klein" loading="lazy"></li><li><img src="logos/zadig-voltaire.png" width="160" height="68" alt="Zadig &amp; Voltaire" loading="lazy"></li><li class="w2"><img src="logos/columbia.png" width="205" height="43" alt="Columbia" loading="lazy"></li><li class="w2"><img src="logos/birkenstock.png" width="202" height="35" alt="Birkenstock" loading="lazy"></li><li><img src="logos/victorias-secret.png" width="192" height="59" alt="Victoria's Secret" loading="lazy"></li><li><img src="logos/bodega-garzon.png" width="172" height="81" alt="Bodega Garzón" loading="lazy"></li><li><img src="logos/decathlon.png" width="175" height="87" alt="Decathlon" loading="lazy"></li><li><img src="logos/levis.png" width="155" height="73" alt="Levi's" loading="lazy"></li><li><img src="logos/puma.png" width="154" height="80" alt="Puma" loading="lazy"></li><li><img src="logos/new-balance.png" width="161" height="81" alt="New Balance" loading="lazy"></li><li><img src="logos/under-armour.png" width="144" height="114" alt="Under Armour" loading="lazy"></li><li class="w2"><img src="logos/skechers.png" width="288" height="28" alt="Skechers" loading="lazy"></li><li class="w2"><img src="logos/jack-jones.png" width="291" height="31" alt="Jack &amp; Jones" loading="lazy"></li></ul>
+    <p class="mas">+ 200 marcas adheridas</p>
   </div></section>
 
   <section id="beneficios"><div class="w">
