@@ -184,6 +184,21 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 .mas{margin:16px 0 0;text-align:center;font-family:Archivo,Figtree,sans-serif;font-stretch:125%;font-weight:800;font-size:18px}
 @media(min-width:640px){.marcas li{flex-basis:20%}}
 @media(min-width:1000px){.marcas li{flex-basis:154px;height:92px;padding:10px 18px}.marcas img{max-height:52px}.chead{align-items:end}}
+/* Beneficios: fondo rosa lila y tarjetas parejas */
+#beneficios{background:var(--pink);color:#14163d}
+#beneficios .kick{color:var(--blue)}
+#beneficios .intro{color:#3b2346}
+#beneficios .bens{align-items:stretch}
+#beneficios .ben,#beneficios .c.pk,#beneficios .c.hm,#beneficios .c.l{background:#fff;color:#14163d;display:flex;flex-direction:column;gap:4px;overflow:hidden;box-shadow:0 8px 24px rgba(70,10,50,.14)}
+#beneficios .bvis{height:190px;margin:-20px -20px 14px;display:grid;place-items:center;overflow:hidden}
+#beneficios .bvis img.ph{display:block;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+#beneficios .bv-ami{background:#b8407f}
+#beneficios .bv-ami img{display:block;width:180px;height:auto}
+#beneficios .bv-txt{background:var(--lilac);font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:44px;line-height:1;color:#14163d;text-align:center;padding:0 16px}
+#beneficios .ben .sum{background:#f1f0fa;box-shadow:none;align-self:flex-start}
+#beneficios .ben details{margin-top:auto;padding-top:12px}
+@media(min-width:640px){#beneficios .bens{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+@media(min-width:1000px){#beneficios .bens{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 /* Selector de idioma */
 .top{align-items:center;justify-content:space-between;gap:12px}
 .lang{display:flex;gap:2px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;flex:none}
@@ -334,7 +349,7 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 {
 const brands=["H&M","Indian Emporium","Crocs","Renner","Magma","Daniel Cassin","Manos del Uruguay","Carter's","Longchamp","Fifth Ave","Tommy Hilfiger","Adidas","Nike","Calvin Klein","Zadig & Voltaire","Columbia","Birkenstock","Victoria's Secret","Bodega Garzón","Decathlon","Levi's","Puma","New Balance","Under Armour","Skechers","Jack & Jones"];
 const bens=[
- {cls:"c pk",who:"Punta Shopping",name:"Club Ami",text:"Socios del Club Ami: de 10% a 20% de descuento en más de 40 tiendas de Punta Shopping.",ami:true,sum:["hasta 20%","Club Ami"],logo:"ami-logo.png",logoAlt:"Ami, club de beneficios de Punta Shopping"},
+ {cls:"c pk",who:"Punta Shopping",name:"Club Ami",text:"Socios del Club Ami: de 10% a 20% de descuento en más de 40 tiendas de Punta Shopping.",ami:true,sum:["hasta 20%","Club Ami"],logo:"ami-logo-2026.png",logoAlt:"Ami, club de beneficios de Punta Shopping"},
  {cls:"c hm",who:"Summer Sale",name:"H&M",sum:["hasta 60%","H&M"],sumNote:"Válido hasta el 16 de enero",text:"Artículos con hasta 60% de descuento.",img:"hm-summer-sale.jpg",imgAlt:"Summer Sale de H&M: hasta 60% de descuento"},
  {cls:"c l",who:"Beneficio extra",name:"Werner Christ",sum:["8%","Werner Christ"],text:"8% de descuento extra en prendas Werner Christ, Werner Christ Dog y accesorios Morante Concept by Alpaca 111, los días 6 y 20 de enero y 3 y 17 de febrero."}
 ];
@@ -354,7 +369,7 @@ const ami=[
  ["Umbro","15%","Todos los días",""],["Under Armour","15%","Todos los días",""],["Zingara","15%","Todos los días","En prendas de nueva temporada sin promociones vigentes."]
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('bens').innerHTML=bens.map(b=>`<div class="ben ${b.cls}">${b.img?`<img class="bimg" src="${esc(b.img)}" width="1098" height="652" alt="${esc(b.imgAlt||'')}">`:''}${b.logo?`<img class="blogo" src="${esc(b.logo)}" width="310" height="192" alt="${esc(b.logoAlt||'')}">`:''}${b.who?`<span class="who">${esc(b.who)}</span>`:''}<h3>${esc(b.name)}</h3>${b.sum?`<p class="sum"><span class="m"><b>${esc(b.sum[0])}</b> ${esc(b.sum[1])}</span><small>Acumulable con el 14,4% de reintegro Tax Free</small>${b.sumNote?`<small>${esc(b.sumNote)}</small>`:''}</p>`:''}<p>${esc(b.text)}</p>${b.note?`<p class="ami-note"><strong>${esc(b.note)}</strong></p>`:''}${b.ami?`<details><summary>Ver tiendas y descuentos</summary><ul class="ami">${ami.map(([n,d,dd,x])=>`<li><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="x">${esc(dd)}${x?`<i> · </i>${esc(x)}`:''}</span></li>`).join('')}</ul><p class="ami-note"><strong>Estos descuentos son acumulables con el 14,4% de devolución Tax Free.</strong> Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.</p></details>`:''}</div>`).join('');
+document.getElementById('bens').innerHTML=bens.map(b=>`<div class="ben ${b.cls}">${b.img?`<div class="bvis"><img class="ph" src="${esc(b.img)}" width="1098" height="652" alt="${esc(b.imgAlt||'')}"></div>`:b.logo?`<div class="bvis bv-ami"><img src="${esc(b.logo)}" width="185" height="78" alt="${esc(b.logoAlt||'')}"></div>`:`<div class="bvis bv-txt" aria-hidden="true">${esc(b.name)}</div>`}${b.who?`<span class="who">${esc(b.who)}</span>`:''}<h3>${esc(b.name)}</h3>${b.sum?`<p class="sum"><span class="m"><b>${esc(b.sum[0])}</b> ${esc(b.sum[1])}</span><small>Acumulable con el 14,4% de reintegro Tax Free</small>${b.sumNote?`<small>${esc(b.sumNote)}</small>`:''}</p>`:''}<p>${esc(b.text)}</p>${b.note?`<p class="ami-note"><strong>${esc(b.note)}</strong></p>`:''}${b.ami?`<details><summary>Ver tiendas y descuentos</summary><ul class="ami">${ami.map(([n,d,dd,x])=>`<li><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="x">${esc(dd)}${x?`<i> · </i>${esc(x)}`:''}</span></li>`).join('')}</ul><p class="ami-note"><strong>Estos descuentos son acumulables con el 14,4% de devolución Tax Free.</strong> Beneficio exclusivo para socios del Club Ami. Requiere código por correo electrónico y es válido únicamente en las tiendas de Punta Shopping. La acumulación con otras promociones o descuentos bancarios varía según la tienda.</p></details>`:''}</div>`).join('');
 }
 {
 const PT={
