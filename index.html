@@ -197,7 +197,7 @@ h2{font-size:clamp(34px,9vw,48px);line-height:1}
 #beneficios .bv-txt.bv-kb{background:#16194a;color:#fff}
 #beneficios .bv-ami img{display:block;width:180px;height:auto}
 #beneficios .bv-txt{background:var(--lilac);font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:44px;line-height:1;color:#14163d;text-align:center;padding:0 16px}
-#beneficios .ben .sum{background:#f1f0fa;box-shadow:none;align-self:stretch;margin:12px -20px 8px;padding:12px 20px 11px;border-radius:0}
+#beneficios .ben .sum{align-content:start;box-sizing:border-box;background:#f1f0fa;box-shadow:none;align-self:stretch;margin:12px -20px 8px;padding:12px 20px 11px;border-radius:0}
 #beneficios .ben details{margin-top:auto;padding-top:12px}
 @media(min-width:640px){#beneficios .bens{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
 @media(min-width:1000px){#beneficios .bens{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#beneficios .bvis{height:230px}#beneficios .ben .sum .m b{font-size:27px}#beneficios .ben .sum .m{font-size:15px}#beneficios .ben .sum small{font-size:12.5px}}
@@ -450,12 +450,17 @@ function setLang(l){
  document.title=pt&&PT[title0]?PT[title0]:title0;
  document.documentElement.lang=pt?'pt-BR':'es';
  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ if(window.eqSum)eqSum();
  try{const u=new URL(location.href);if(pt)u.searchParams.set('lang','pt');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
 }
 btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let l0='es';try{const q=new URLSearchParams(location.search).get('lang');if(q==='pt')l0='pt'}catch(e){}
 if(l0==='pt')setLang('pt');
 }
+</script>
+<script>
+function eqSum(){var s=[].slice.call(document.querySelectorAll('#bens .sum'));s.forEach(function(e){e.style.minHeight=''});if(window.innerWidth<640)return;var rows={};s.forEach(function(e){var t=e.closest('.ben').offsetTop;(rows[t]=rows[t]||[]).push(e)});Object.keys(rows).forEach(function(k){var r=rows[k],h=Math.max.apply(null,r.map(function(e){return e.offsetHeight}));r.forEach(function(e){e.style.minHeight=h+'px'})})}
+eqSum();window.addEventListener('resize',eqSum);window.addEventListener('load',eqSum);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eqSum);
 </script>
 </body>
 </html>
